@@ -17,9 +17,11 @@ func main() {
 
 	// Create application with options
 	err := wails.Run(&options.App{
-		Title:  "chrono-scope",
-		Width:  1024,
-		Height: 768,
+		Title:     "chrono-scope",
+		Width:     512,
+		Height:    379,
+		MinWidth:  512,
+		MinHeight: 379,
 		AssetServer: &assetserver.Options{
 			Assets: assets,
 		},
@@ -28,6 +30,8 @@ func main() {
 		Bind: []interface{}{
 			app,
 		},
+		Frameless:   true,
+		AlwaysOnTop: true,
 	})
 
 	if err != nil {

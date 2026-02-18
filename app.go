@@ -1,13 +1,16 @@
 package main
 
 import (
+	"chrono-scope/internal"
 	"context"
-	"fmt"
+	"time"
 )
 
 // App struct
 type App struct {
-	ctx context.Context
+	ctx          context.Context
+	usageTracker *internal.UsageTracker
+	usageFinder  internal.UsageFinder
 }
 
 // NewApp creates a new App application struct
@@ -19,9 +22,12 @@ func NewApp() *App {
 // so we can call the runtime methods
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
+	a.usageTracker = internal.NewUsageTracker(ctx)
+	a.usageFinder = internal.NewWindowsUsageFinder()
+	a.usageFinder.StartGeneratingUsageEvents(time.Millisecond*500, a.usageTracker.UsageEventChannel, ctx)
 }
 
 // Greet returns a greeting for the given name
-func (a *App) Greet(name string) string {
-	return fmt.Sprintf("Hello %s, It's show time!", name)
+func (a *App) GetUsages() []internal.Usage {
+	return a.usageTracker.GetAllUsages()
 }
